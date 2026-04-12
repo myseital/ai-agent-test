@@ -133,13 +133,15 @@ def search_in_baidu_with_html(query: str) -> str:
         driver.get("https://www.baidu.com")
 
         text_box = WebDriverWait(driver, 5).until(
-            EC.presence_of_element_located((By.ID, "kw"))
+            # EC.presence_of_element_located((By.ID, "kw"))
+            EC.presence_of_element_located((By.ID, "chat-textarea"))
         )
 
         text_box.send_keys(query)
 
         submit_button = WebDriverWait(driver, 5).until(
-            EC.element_to_be_clickable((By.ID, "su"))
+            # EC.element_to_be_clickable((By.ID, "su"))
+            EC.element_to_be_clickable((By.ID, "chat-submit-button"))
         )
         submit_button.click()
 
